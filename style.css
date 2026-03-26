@@ -61,15 +61,21 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   padding: 20px 60px;
   background: rgba(240, 244, 251, .92);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
+.nav-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end; 
+}
 .logo {
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
@@ -146,7 +152,9 @@ nav {
   max-width: 1160px;
   margin: 0 auto;
 }
-
+.hero-right {
+  padding-top: 80px;
+}
 .hero-tag {
   display: inline-flex;
   align-items: center;
@@ -493,244 +501,92 @@ nav {
   overflow: hidden;
 }
 
-/* PetCare mock */
-.mock-pet {
-  background: linear-gradient(160deg, #fff8f0 0%, #ffe8d4 100%);
+/* Phone frame — Semina */
+.phone-mockup {
+  position: relative;
+  width: 220px;
+  margin: 0 auto;
+  border-radius: 36px;
+  border: 8px solid #1a1a1a;
+  
+  overflow: hidden;
+  background: #000;
 }
 
-.mock-pet .tb {
-  background: #e05a1a;
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.phone-mockup .phone-notch {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 22px;
+  background: #1a1a1a;
+  border-radius: 0 0 14px 14px;
+  z-index: 2;
+}
+.phone-mockup img {
+  width: 100%;
+  display: block;
+  border-radius: 28px;
 }
 
-.mock-pet .tb-title {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  color: #fff;
+/* Browser frame — PetCare+ */
+.browser-mockup {
+  border-radius: 12px;
+  overflow: hidden;
+  
+  
+  background: #1a1a2e;
 }
-
-.mock-pet .tb-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-}
-
-.mock-pet .body {
-  padding: 16px;
-  flex: 1;
-}
-
-.pet-greeting {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  color: #3a1a0a;
-  margin-bottom: 12px;
-}
-
-.pet-cards {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.pet-card {
-  flex: 1;
-  background: #fff;
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
-  border: 1px solid rgba(224, 90, 26, .1);
-}
-
-.pet-card .pc-icon {
-  font-size: 20px;
-  margin-bottom: 4px;
-}
-
-.pet-card .pc-label {
-  font-size: 10px;
-  color: #a06040;
-}
-
-.pet-card .pc-val {
-  font-size: 13px;
-  font-weight: 700;
-  color: #3a1a0a;
-}
-
-.pet-next {
-  background: #fff;
-  border-radius: 10px;
-  padding: 12px;
-  border: 1px solid rgba(224, 90, 26, .1);
-}
-
-.pet-next-title {
-  font-size: 10px;
-  font-weight: 600;
-  color: #a06040;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.pet-appt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pet-appt-icon {
-  font-size: 18px;
-}
-
-.pet-appt-info .pa-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: #3a1a0a;
-}
-
-.pet-appt-info .pa-time {
-  font-size: 11px;
-  color: #a06040;
-}
-
-.pet-appt-badge {
-  margin-left: auto;
-  background: #fff3ee;
-  color: #e05a1a;
-  font-size: 10px;
-  padding: 3px 8px;
-  border-radius: 100px;
-  font-weight: 600;
-}
-
-/* Semina mock */
-.mock-semina {
-  background: linear-gradient(160deg, #f0faf4 0%, #ddf2e4 100%);
-}
-
-.mock-semina .tb {
-  background: #1e6b3a;
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.mock-semina .tb-title {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  color: #fff;
-}
-
-.mock-semina .tb-icon {
-  font-size: 18px;
-}
-
-.mock-semina .body {
-  padding: 16px;
-  flex: 1;
-}
-
-.sem-sensor-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.sem-sensor {
-  flex: 1;
-  background: #fff;
-  border-radius: 10px;
-  padding: 10px;
-  border: 1px solid rgba(30, 107, 58, .12);
-  text-align: center;
-}
-
-.sem-sensor .ss-icon {
-  font-size: 16px;
-  margin-bottom: 3px;
-}
-
-.sem-sensor .ss-label {
-  font-size: 9px;
-  color: #4a8a5a;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-}
-
-.sem-sensor .ss-val {
-  font-size: 14px;
-  font-weight: 700;
-  color: #1e6b3a;
-}
-
-.sem-sensor .ss-status {
-  font-size: 9px;
-  padding: 2px 6px;
-  border-radius: 100px;
-  margin-top: 3px;
-  display: inline-block;
-}
-
-.ss-good {
-  background: #e0f5e8;
-  color: #1e6b3a;
-}
-
-.ss-warn {
-  background: #fff3e0;
-  color: #e65100;
-}
-
-.sem-plant {
-  background: #fff;
-  border-radius: 10px;
-  padding: 12px;
-  border: 1px solid rgba(30, 107, 58, .12);
+.browser-bar {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 10px 16px;
+  background: #111827;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-
-.sem-plant-emoji {
-  font-size: 28px;
+.browser-dots {
+  display: flex;
+  gap: 6px;
 }
-
-.sem-plant-info .spi-name {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  color: #1a3a28;
+.browser-dots span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
 }
-
-.sem-plant-info .spi-species {
+.browser-dots span:nth-child(1) { background: #ff5f57; }
+.browser-dots span:nth-child(2) { background: #febc2e; }
+.browser-dots span:nth-child(3) { background: #28c840; }
+.browser-url {
+  flex: 1;
   font-size: 11px;
-  color: #4a8a5a;
-  font-style: italic;
+  color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.06);
+  padding: 4px 12px;
+  border-radius: 6px;
+  text-align: center;
+}
+.browser-mockup img {
+  width: 100%;
+  display: block;
+}
+.other-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-alt);
 }
 
-.sem-plant-info .spi-health {
-  font-size: 11px;
-  color: #1e6b3a;
-  margin-top: 4px;
-  font-weight: 500;
+.other-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
 }
+/* shared case visual */
 .case-visual img {
   width: 100%;
-  max-width: 400px;  
+  max-width: 400px;
   height: auto;
   border-radius: 12px;
   object-fit: cover;
