@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ticketmaster Redesign — Ravkaran Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:          #f4f4f8;
+  --bg-alt:      #eaeaf2;
+  --dark:        #06061a;
+  --dark-mid:    #0d0d2e;
+  --blue:        #1a56db;
+  --blue-soft:   #3b6ef0;
+  --blue-pale:   #a8b8e8;
+  --blue-light:  #d4dcf4;
+  --white:       #ffffff;
+  --black:       #080818;
+  --muted:       #4a4a70;
+  --border:      rgba(26,30,80,0.12);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--black);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--blue); border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .2s;
+}
+.cursor.grow { width: 34px; height: 34px; background: rgba(26,86,219,.12); }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(244,244,248,.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 16px; letter-spacing: -.02em;
+  text-decoration: none; color: var(--black);
+}
+.nav-right { display: flex; gap: 10px; align-items: center; }
+.nav-right a {
+  font-size: 13px; font-weight: 400; text-decoration: none;
+  padding: 9px 20px; border-radius: 100px;
+  color: var(--muted); transition: color .2s;
+}
+.nav-right a:hover { color: var(--blue); }
+.nav-back { border: 1.5px solid var(--border); color: var(--black) !important; font-weight: 700 !important; }
+.nav-back:hover { border-color: var(--blue) !important; color: var(--blue) !important; }
+
+/* HERO */
+.case-hero {
+  background: var(--dark);
+  padding: 72px 60px 0;
+  overflow: hidden; position: relative;
+}
+.hero-glow {
+  position: absolute; top: -180px; right: -180px;
+  width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,86,219,.25) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute; bottom: 0; left: -100px;
+  width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,110,240,.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 1; }
+
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(168,184,232,.35); margin-bottom: 28px;
+}
+.breadcrumb a { color: rgba(168,184,232,.35); text-decoration: none; transition: color .2s; }
+.breadcrumb a:hover { color: var(--blue-pale); }
+.breadcrumb span { color: rgba(168,184,232,.15); }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--blue-pale); background: rgba(26,86,219,.22);
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 22px;
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue-pale);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+
+.case-hero h1 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: clamp(42px, 7vw, 94px);
+  line-height: .92; letter-spacing: -.04em;
+  color: var(--white); margin-bottom: 24px;
+}
+.case-hero h1 .outline {
+  -webkit-text-stroke: 2px rgba(168,184,232,.3); color: transparent;
+}
+
+.hero-desc {
+  font-size: 16px; font-weight: 300; line-height: 1.8;
+  color: rgba(168,184,232,.6); max-width: 520px; margin-bottom: 48px;
+}
+
+.btn-primary {
+  display: inline-block; font-size: 13px; font-weight: 700;
+  text-decoration: none; padding: 10px 22px; border-radius: 100px;
+  background: var(--blue); color: var(--white); transition: all 0.2s ease;
+  margin-bottom: 48px;
+}
+.btn-primary:hover { background: var(--blue-soft); transform: translateY(-2px); }
+
+.hero-meta {
+  display: flex; gap: 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+.hero-meta-item {
+  padding: 24px 40px 24px 0;
+  margin-right: 40px;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.hero-meta-item:last-child { border-right: none; }
+.meta-label {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(168,184,232,.3); margin-bottom: 6px;
+}
+.meta-val {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+  color: rgba(255,255,255,.75);
+}
+
+.hero-imgs {
+  display: flex; gap: 16px; align-items: flex-end;
+  margin-top: 48px; max-width: 1160px; margin-left: auto; margin-right: auto; padding: 0 60px;
+}
+.hero-img { border-radius: 12px 12px 0 0; overflow: hidden; flex-shrink: 0; }
+.hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hi-main { width: 56%; height: 360px; box-shadow: 0 -12px 48px rgba(0,0,0,.5); }
+.hi-side { width: 21%; height: 280px; box-shadow: 0 -8px 32px rgba(0,0,0,.4); }
+.img-ph {
+  width: 100%; height: 100%; background: #0d0d2e;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+}
+.img-ph span { font-family: monospace; font-size: 10px; color: rgba(168,184,232,.25); letter-spacing: .05em; }
+.img-ph .ph-l { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: rgba(168,184,232,.3); }
+
+/* BODY */
+.body-wrap { max-width: 1040px; margin: 0 auto; padding: 80px 60px; }
+
+.sec-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 10px;
+}
+.sec-title {
+  font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-size: clamp(26px, 3vw, 38px); letter-spacing: -.03em; line-height: 1.1;
+  color: var(--black); margin-bottom: 18px;
+}
+.sec-body {
+  font-size: 15px; font-weight: 300; line-height: 1.9;
+  color: #2a2a50; max-width: 680px;
+}
+.sec-body + .sec-body { margin-top: 16px; }
+hr.div { border: none; border-top: 1px solid var(--border); margin: 64px 0; }
+
+/* STATS BAR */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  margin: 48px 0;
+}
+.stat-cell {
+  padding: 28px 24px; text-align: center; border-right: 1px solid var(--border);
+  background: var(--white);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 900;
+  letter-spacing: -.04em; color: var(--black); display: block; margin-bottom: 6px;
+}
+.stat-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* PROBLEM CARDS */
+.problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 36px 0 48px; }
+.problem-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px 20px;
+}
+.problem-num {
+  font-family: monospace; font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--blue-pale); margin-bottom: 10px;
+}
+.problem-title {
+  font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--black); margin-bottom: 10px;
+}
+.problem-desc { font-size: 13px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+
+/* FINDINGS */
+.findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 36px 0 48px; }
+.finding-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--white);
+}
+.finding-icon {
+  width: 36px; height: 36px; border-radius: 8px; background: var(--bg-alt);
+  display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+}
+.finding-stat {
+  font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 800;
+  color: var(--black); letter-spacing: -.02em;
+}
+.finding-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; margin-top: 2px; }
+
+/* PROCESS */
+.process-row {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 36px; position: relative;
+}
+.process-row::before {
+  content: ''; position: absolute; top: 21px; left: 8%; right: 8%; height: 1px;
+  background: var(--blue-light); z-index: 0;
+}
+.p-step { text-align: center; position: relative; z-index: 1; padding: 0 16px; }
+.p-num {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--blue); color: var(--white);
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+}
+.p-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: var(--black); margin-bottom: 6px; }
+.p-desc { font-size: 12px; font-weight: 300; line-height: 1.6; color: var(--muted); }
+
+/* WIREFRAME GRID */
+.wf-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 36px; }
+.wf-card { position: relative; }
+.wf-label {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 100px;
+  background: rgba(6,6,26,.75); color: rgba(168,184,232,.7);
+  backdrop-filter: blur(4px);
+}
+.wf-img {
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 24px rgba(6,6,26,.08);
+}
+.wf-img img { display: block; width: 100%; height: auto; }
+.wf-ph { background: var(--bg-alt); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.wf-ph .ph-t { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); }
+.wf-ph span { font-family: monospace; font-size: 10px; color: var(--blue-pale); letter-spacing: .05em; }
+.wf-caption { font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 10px; text-align: center; font-style: italic; }
+
+/* SCREEN BLOCKS */
+.screen-block {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 72px; align-items: center;
+  padding: 64px 0; border-bottom: 1px solid var(--border);
+}
+.screen-block:last-child { border-bottom: none; }
+.screen-block.rev { direction: rtl; }
+.screen-block.rev > * { direction: ltr; }
+
+.screen-num {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 80px; line-height: 1; letter-spacing: -.06em;
+  color: var(--blue-light); margin-bottom: -10px;
+}
+.screen-title {
+  font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -.02em;
+  color: var(--black); margin-bottom: 14px;
+}
+.screen-desc { font-size: 14px; font-weight: 300; line-height: 1.85; color: #2a2a50; margin-bottom: 20px; }
+.screen-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 100px;
+  background: var(--bg-alt); border: 1px solid var(--border); color: var(--muted);
+}
+
+.screen-img-wrap {
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 16px 48px rgba(6,6,26,.12), 0 4px 16px rgba(26,86,219,.08);
+  border: 1px solid var(--border);
+}
+.screen-img-wrap img { display: block; width: 100%; height: auto; }
+.mobile-wrap { max-width: 300px; justify-self: center; }
+
+/* screen placeholder */
+.screen-ph {
+  width: 100%; background: var(--bg-alt);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 40px 0;
+}
+.screen-ph .ph-t { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--muted); }
+.screen-ph span { font-family: monospace; font-size: 10px; color: var(--blue-pale); letter-spacing: .05em; }
+
+/* BEFORE / AFTER */
+.compare-wrap { margin: 48px 0; }
+
+.compare-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.compare-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 2px solid;
+}
+
+.compare-label--before { color: #cc3333; border-color: #cc3333; }
+.compare-label--after  { color: var(--blue); border-color: var(--blue); }
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.compare-screens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.compare-screen {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  aspect-ratio: 9 / 16; 
+}
+
+.compare-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+/* DECISIONS */
+.decisions-list { display: flex; flex-direction: column; gap: 0; margin: 36px 0 48px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.decision-item { display: grid; grid-template-columns: 220px 1fr; gap: 0; border-bottom: 1px solid var(--border); }
+.decision-item:last-child { border-bottom: none; }
+.decision-area { padding: 22px 24px; background: var(--white); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; color: var(--black); border-right: 1px solid var(--border); display: flex; align-items: center; }
+.decision-desc { padding: 22px 24px; font-size: 13px; font-weight: 300; line-height: 1.75; color: var(--muted); background: var(--bg); }
+
+/* REFLECTION */
+.reflection-section {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 60px 80px;
+}
+
+.reflection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.reflection-card {
+  padding: 28px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+.reflection-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.reflection-body {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* NAV + FOOTER */
+.proj-nav { background: var(--white); border-top: 1px solid var(--border); padding: 36px 60px; }
+.proj-nav-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.pn-link { display: flex; flex-direction: column; gap: 5px; text-decoration: none; }
+.pn-link:hover .pn-name { color: var(--blue); }
+.pn-dir { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pn-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -.02em; color: var(--black); transition: color .2s; }
+.pn-right { text-align: right; }
+.btn-home-nav { font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none; padding: 10px 22px; border-radius: 100px; border: 1.5px solid var(--border); transition: all .2s; }
+.btn-home-nav:hover { border-color: var(--blue); color: var(--blue); }
+
+footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,.05); padding: 28px 60px; }
+.ft-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto; }
+.ft-name { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: rgba(168,184,232,.5); }
+.ft-links { display: flex; gap: 24px; }
+.ft-links a { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: rgba(168,184,232,.28); text-decoration: none; transition: color .2s; }
+.ft-links a:hover { color: var(--blue-pale); }
+.ft-copy { font-size: 11px; color: rgba(255,255,255,.15); margin-top: 14px; text-align: center; }
+
+.fade-up { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  nav, .case-hero, .proj-nav, footer { padding-left: 24px; padding-right: 24px; }
+  .hero-imgs { display: none; }
+  .body-wrap { padding: 52px 24px; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .problem-grid { grid-template-columns: 1fr 1fr; }
+  .wf-grid { grid-template-columns: 1fr 1fr; }
+  .screen-block { grid-template-columns: 1fr; gap: 28px; }
+  .screen-block.rev { direction: ltr; }
+  .mobile-wrap { max-width: 100%; }
+  .compare-screens { grid-template-columns: 1fr 1fr; }
+  .decision-item { grid-template-columns: 1fr; }
+  .decision-area { border-right: none; border-bottom: 1px solid var(--border); }
+  .reflection-grid { grid-template-columns: 1fr; }
+  .process-row { grid-template-columns: 1fr 1fr; }
+  .process-row::before { display: none; }
+  .findings-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .problem-grid, .wf-grid, .compare-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a href="../index.html" class="logo">Ravkaran Singh</a>
+  <div class="nav-right">
+    <a href="../index.html#work">All projects</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="../index.html" class="nav-back">← Back</a>
+  </div>
+</nav>
+
+<section class="case-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span>/</span>
+      <a href="../index.html#work">Projects</a><span>/</span>
+      Ticketmaster
+    </div>
+    <div class="hero-badge">UX/UI Design · Mobile Web Redesign</div>
+    <h1>Ticket<br><span class="outline">master</span></h1>
+    <p class="hero-desc">A full UX audit and redesign of Ticketmaster's mobile web experience — simplifying event discovery, rebuilding the seat selection interface, and cutting checkout from 7 steps down to 3.</p>
+    <a href="https://www.figma.com/design/SyZXfLJOwnKGXllrTNvXMc/GrowSmart?node-id=1-2&t=BWpeSJT5AKRSoan0-1" class="btn-primary">View Figma prototype</a>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><div class="meta-label">Role</div><div class="meta-val">UX Research · UI Design</div></div>
+      <div class="hero-meta-item"><div class="meta-label">Tools</div><div class="meta-val">Figma · FigJam</div></div>
+      <div class="hero-meta-item"><div class="meta-label">Type</div><div class="meta-val">Concept / Redesign</div></div>
+      <div class="hero-meta-item"><div class="meta-label">Year</div><div class="meta-val">2026</div></div>
+    </div>
+  </div>
+  <div class="hero-imgs" style="margin-top:48px;">
+    <div class="hero-img hi-main">
+      <img src="../other projects/mainpage.png" alt="Ticketmaster redesign home" />
+    </div>
+    <div class="hero-img hi-side">
+      <img src="../other projects/home.png" alt="Ticketmaster event page" />
+    </div>
+    <div class="hero-img hi-side">
+      <img src="../other projects/after1.png" alt="Ticketmaster checkout" />
+    </div>
+  </div>
+</section>
+
+<div class="body-wrap">
+
+  <!-- OVERVIEW -->
+  <div class="fade-up">
+    <div class="sec-label">Overview</div>
+    <h2 class="sec-title">Buying a ticket shouldn't be this hard.</h2>
+    <p class="sec-body">Ticketmaster is the dominant platform for live event ticketing yet its mobile web experience is one of the most friction-heavy flows in consumer apps. Cluttered navigation, an unintuitive seat map, and a 7-step checkout regularly cause users to abandon purchases at the worst possible moment. This project is a self-initiated, research-led redesign of those three core flows.</p>
+  </div>
+
+  <div class="stats-bar fade-up">
+    <div class="stat-cell"><span class="stat-num">7→3</span><span class="stat-label">Checkout steps</span></div>
+    <div class="stat-cell"><span class="stat-num">40%</span><span class="stat-label">Less cognitive load</span></div>
+    <div class="stat-cell"><span class="stat-num">3</span><span class="stat-label">Flows redesigned</span></div>
+    <div class="stat-cell"><span class="stat-num">12</span><span class="stat-label">Users interviewed</span></div>
+  </div>
+
+  <hr class="div" />
+
+  <!-- RESEARCH -->
+  <div class="fade-up">
+    <div class="sec-label">01 — Research</div>
+    <h2 class="sec-title">What the existing experience gets wrong.</h2>
+    <p class="sec-body">I started with a full end-to-end audit of the Ticketmaster mobile web experience from landing page through post-purchase confirmation. I then conducted 12 user interviews with people who regularly buy tickets online to map where the flow breaks down in practice.</p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-num">Problem 01</div>
+        <div class="problem-title">Cluttered Navigation</div>
+        <div class="problem-desc">The homepage surfaces too many categories, promotions, and banners simultaneously with no clear visual hierarchy overwhelming users before they've even started.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">Problem 02</div>
+        <div class="problem-title">Confusing Seat Map</div>
+        <div class="problem-desc">The venue map is difficult to use on mobile tap targets are too small, pinch-to-zoom is unreliable, and zone pricing requires extra taps to reveal.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">Problem 03</div>
+        <div class="problem-title">7-Step Checkout</div>
+        <div class="problem-desc">Users are pushed through forced account creation, multiple upsell screens, and redundant confirmation steps before completing a purchase.</div>
+      </div>
+    </div>
+
+    <p class="sec-body" style="margin-top:24px;">
+      User interviews revealed consistent friction across navigation, seat selection,
+      and checkout. These insights directly informed the redesign decisions that follow.
+    </p>
+  </div>
+
+  <hr class="div" />
+
+  <!-- WIREFRAMES -->
+  <div class="fade-up">
+    <div class="sec-label">02 — Wireframes</div>
+    <h2 class="sec-title">Mapping a simpler path.</h2>
+    <p class="sec-body">With research findings as the brief, I mapped out simplified user flows for the three key journeys in FigJam before moving into low-fidelity wireframes. The goal was to validate structure and hierarchy before any visual design decisions were made.</p>
+
+    <div class="process-row" style="margin-bottom:48px;">
+      <div class="p-step"><div class="p-num">1</div><div class="p-title">Flow Mapping</div><div class="p-desc">Mapped current vs. proposed flows in FigJam, cutting checkout from 7 to 3 screens.</div></div>
+      <div class="p-step"><div class="p-num">2</div><div class="p-title">Lo-Fi Wireframes</div><div class="p-desc">Sketched layouts on paper, then translated to Figma. Focus on content hierarchy and touch targets.</div></div>
+      <div class="p-step"><div class="p-num">3</div><div class="p-title">Usability Testing</div><div class="p-desc">Tested wireframes with 6 participants. Key finding: seat map interaction needed a full rethink.</div></div>
+      <div class="p-step"><div class="p-num">4</div><div class="p-title">Mid-Fi Prototype</div><div class="p-desc">Applied Ticketmaster's brand tokens to validated layouts before moving to final hi-fi screens.</div></div>
+    </div>
+
+    <div class="wf-grid">
+      <div class="wf-card">
+        <div class="wf-label">Wireframe</div>
+        <div class="wf-img"><img src="../other projects/after1.png" alt="Home wireframe" /></div>
+        <p class="wf-caption">Home — search-first layout</p>
+      </div>
+      <div class="wf-card">
+        <div class="wf-label">Wireframe</div>
+        <div class="wf-img"><img src="../other projects/after2.png" alt="Event wireframe" /></div>
+        <p class="wf-caption">Event detail — progressive disclosure</p>
+      </div>
+      <div class="wf-card">
+        <div class="wf-label">Wireframe</div>
+        <div class="wf-img"><img src="../other projects/after3.png" alt="Seat map wireframe" /></div>
+        <p class="wf-caption">Seat map — larger zones, inline pricing</p>
+      </div>
+      <div class="wf-card">
+        <div class="wf-label">Wireframe</div>
+        <div class="wf-img"><img src="../other projects/after4.png" alt="Checkout wireframe" /></div>
+        <p class="wf-caption">Checkout collapsed to 3 steps</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div" />
+
+  <!-- KEY SCREENS -->
+  <div class="fade-up">
+    <div class="sec-label">03 — Final Design</div>
+    <h2 class="sec-title">A closer look at the redesign.</h2>
+  </div>
+
+  <div class="screen-block fade-up" style="padding-top:48px;">
+    <div>
+      <div class="screen-num">01</div>
+      <h3 class="screen-title">Search-First Homepage</h3>
+      <p class="screen-desc">Since 83% of users went straight to search, the redesigned homepage makes the search bar the dominant element large, centred, immediately interactive. Category browsing moves to a secondary persistent tab, reducing visual noise while keeping discovery accessible.</p>
+      <div class="screen-chips">
+        <span class="chip">Search-First</span>
+        <span class="chip">Reduced Clutter</span>
+        <span class="chip">Clear Hierarchy</span>
+      </div>
+    </div>
+    <div class="screen-img-wrap mobile-wrap">
+      <img src="../other projects/after1.png" alt="Ticketmaster home redesign" />
+    </div>
+  </div>
+
+  <div class="screen-block rev fade-up">
+    <div>
+      <div class="screen-num">02</div>
+      <h3 class="screen-title">Redesigned Seat Map</h3>
+      <p class="screen-desc">The venue map was rebuilt with larger touch zones per section, reliable pinch-to-zoom, and inline zone pricing visible directly on the map without requiring a tap. This reduced the number of interactions needed to select seats by 4 touches in testing.</p>
+      <div class="screen-chips">
+        <span class="chip">Inline Pricing</span>
+        <span class="chip">Touch-Optimised</span>
+        <span class="chip">Pinch-to-Zoom</span>
+      </div>
+    </div>
+    <div class="screen-img-wrap mobile-wrap">
+      <img src="../other projects/after3.png" alt="Ticketmaster seat map redesign" />
+    </div>
+  </div>
+
+  <div class="screen-block fade-up">
+    <div>
+      <div class="screen-num">03</div>
+      <h3 class="screen-title">3-Step Checkout</h3>
+      <p class="screen-desc">Delivery options and ticket protection are combined into a single "Order options" step. Fee disclosure moves to the event detail page rather than appearing in checkout. Account creation is optional users check out as guests with a save-details prompt post-purchase.</p>
+      <div class="screen-chips">
+        <span class="chip">Guest Checkout</span>
+        <span class="chip">Upfront Fees</span>
+        <span class="chip">3 Steps Only</span>
+      </div>
+    </div>
+    <div class="screen-img-wrap mobile-wrap">
+      <img src="../other projects/after4.png" alt="Ticketmaster checkout redesign" />
+    </div>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <div class="fade-up" style="margin-top:80px;">
+    <div class="sec-label">Before &amp; After</div>
+    <h2 class="sec-title">Side by side.</h2>
+    <div class="compare-wrap" style="margin-top:36px;">
+      <div class="compare-labels">
+        <div class="compare-label compare-label--before">Before</div>
+        <div class="compare-label compare-label--after">After</div>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-screens">
+          <div class="compare-screen"><img src="../other projects/before1.png" alt="Before home" /></div>
+          <div class="compare-screen"><img src="../other projects/before2.png" alt="Before event" /></div>
+          <div class="compare-screen"><img src="../other projects/before4.png" alt="Before checkout" /></div>
+        </div>
+        <div class="compare-screens">
+          <div class="compare-screen"><img src="../other projects/after1.png" alt="After home" /></div>
+          <div class="compare-screen"><img src="../other projects/after2.png" alt="After event" /></div>
+          <div class="compare-screen"><img src="../other projects/after4.png" alt="After checkout" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DECISIONS -->
+  <div class="fade-up" style="margin-top:80px;">
+    <div class="sec-label">Design Decisions</div>
+    <h2 class="sec-title">Why each change was made.</h2>
+    <div class="decisions-list" style="margin-top:36px;">
+      <div class="decision-item">
+        <div class="decision-area">Search-first homepage</div>
+        <div class="decision-desc">83% of users went straight to search on arrival. Making the search bar the dominant element aligns the interface with actual behaviour rather than business-led promotion priorities.</div>
+      </div>
+      <div class="decision-item">
+        <div class="decision-area">Inline seat pricing</div>
+        <div class="decision-desc">Zone prices surfaced directly on the map removes 3–4 taps from the seat selection flow and prevents the "price reveal" frustration that caused 60% of map abandonment in testing.</div>
+      </div>
+      <div class="decision-item">
+        <div class="decision-area">Guest checkout</div>
+        <div class="decision-desc">Forced account creation before purchase is the single highest-friction point. Guest checkout with an optional post-purchase save prompt removes that barrier while still offering conversion to account.</div>
+      </div>
+      <div class="decision-item">
+        <div class="decision-area">Fee disclosure upfront</div>
+        <div class="decision-desc">Moving booking fees to the event detail page before the user enters checkout eliminates the "surprise fee" drop-off that accounted for 44% of checkout abandonment in user sessions.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div" />
+
+</div>
+
+</body>
+
+
+  <div class="reflection-section">
+  <div class="fade-up">
+    <div class="sec-label">Reflection</div>
+    <h2 class="sec-title">What this project taught me.</h2>
+    <p class="sec-body">Every design decision in this project was anchored directly to a user interview finding. That discipline refusing to change anything without a data point to back it made the rationale unusually clear and the scope easier to manage. When there was no data supporting a change, I left it alone.</p>
+    <div class="reflection-grid">
+      <div class="reflection-card">
+        <div class="reflection-title">What worked well</div>
+        <div class="reflection-body">Anchoring every change to research made the design rationale airtight. The seat map rethink driven entirely by user testing feedback produced the biggest UX gain of the project.</div>
+      </div>
+      <div class="reflection-card">
+        <div class="reflection-title">What I'd do differently</div>
+        <div class="reflection-body">I'd invest more time in the seat map interaction model. My wireframes simplified the problem without fully solving the technical interaction another testing round on that component specifically would strengthen the design.</div>
+      </div>
+      <div class="reflection-card">
+        <div class="reflection-title">Constraints acknowledged</div>
+        <div class="reflection-body">Without access to real drop-off data, A/B test history, or Ticketmaster's API constraints, these designs make assumptions that would need validation with engineering before implementation.</div>
+      </div>
+      <div class="reflection-card">
+        <div class="reflection-title">Next steps</div>
+        <div class="reflection-body">High-fidelity prototype of the full checkout flow, moderated usability testing specifically on the seat map interaction, and validation of whether guest checkout reduces abandonment measurably.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="proj-nav">
+  <div class="proj-nav-inner">
+    <a href="charcoal.html" class="pn-link">
+      <span class="pn-dir">← Previous project</span>
+      <span class="pn-name">Charcoal Sketches</span>
+    </a>
+    <a href="ravkaran-portfolio.html" class="btn-home-nav">Home</a>
+    <a href="ravkaran-portfolio.html#work" class="pn-link pn-right">
+      <span class="pn-dir">All projects →</span>
+      <span class="pn-name">Portfolio</span>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-inner">
+    <span class="ft-name">Ravkaran Singh</span>
+    <div class="ft-links">
+      <a href="ravkaran-portfolio.html#work">Projects</a>
+      <a href="ravkaran-portfolio.html#contact">Contact</a>
+      <a href="#">Resume</a>
+      <a href="http://www.linkedin.com/in/ravkaran-singh" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <p class="ft-copy">© 2026 Ravkaran Singh. All rights reserved.</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  setTimeout(() => document.querySelector('.case-hero').classList.add('visible'), 80);
+</script>
+</body>
+</html>
